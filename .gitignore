@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+
+outputs/
+qwen_sql_lora/
+llm_ft/
+*.zip
+
+wandb/
+.cache/

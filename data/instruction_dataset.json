@@ -1,0 +1,1162 @@
+[
+  {
+    "instruction": "Generate SQL to count successful payer transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Generate SQL to count failed payer transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Generate SQL to calculate total successful transaction amount",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Generate SQL to calculate total failed transaction amount",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Generate SQL to count unique payer accounts",
+    "output": "SELECT COUNT(DISTINCT payer_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to count unique payee accounts",
+    "output": "SELECT COUNT(DISTINCT payee_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to count unique payer IFSCs",
+    "output": "SELECT COUNT(DISTINCT payer_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to count unique payee IFSCs",
+    "output": "SELECT COUNT(DISTINCT payee_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to calculate average transaction amount",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to calculate maximum transaction amount",
+    "output": "SELECT MAX(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to calculate minimum transaction amount",
+    "output": "SELECT MIN(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to calculate median transaction amount",
+    "output": "SELECT APPROX_PERCENTILE(payer_requested_amount,0.5) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to count PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Generate SQL to count COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Generate SQL to calculate average successful transaction amount",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Generate SQL to count transactions performed using Android devices",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='android';"
+  },
+  {
+    "instruction": "Generate SQL to count transactions performed using iOS devices",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='ios';"
+  },
+  {
+    "instruction": "Generate SQL to find the top 10 payers by transaction count",
+    "output": "SELECT payer_account_number, COUNT(*) txn_cnt FROM transactions GROUP BY payer_account_number ORDER BY txn_cnt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Generate SQL to find the top 10 payees by transaction amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Generate SQL to count transactions for each operating system",
+    "output": "SELECT payer_os_type, COUNT(*) FROM transactions GROUP BY payer_os_type;"
+  },
+  {
+    "instruction": "Generate SQL to calculate transaction count for each transaction type",
+    "output": "SELECT txn_type, COUNT(*) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Generate SQL to calculate transaction amount for each transaction type",
+    "output": "SELECT txn_type, SUM(payer_requested_amount) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Generate SQL to find the latest transaction timestamp",
+    "output": "SELECT MAX(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to find the earliest transaction timestamp",
+    "output": "SELECT MIN(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Generate SQL to count transactions for each day",
+    "output": "SELECT DATE(trndate), COUNT(*) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Generate SQL to calculate total transaction amount per day",
+    "output": "SELECT DATE(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Generate SQL to calculate average transaction amount per payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to count unique payees for every payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payee_account_number) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to count unique payers for every payee",
+    "output": "SELECT payee_account_number, COUNT(DISTINCT payer_account_number) FROM transactions GROUP BY payee_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate successful transaction count for every payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate failed transaction count for every payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate success ratio for every payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='SUCCESS' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS success_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate failure ratio for every payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='FAILURE' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS failure_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate average successful transaction amount for every payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate maximum successful transaction amount for every payer",
+    "output": "SELECT payer_account_number, MAX(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate minimum successful transaction amount for every payer",
+    "output": "SELECT payer_account_number, MIN(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to count transactions per payer device",
+    "output": "SELECT payer_device_id, COUNT(*) FROM transactions GROUP BY payer_device_id;"
+  },
+  {
+    "instruction": "Generate SQL to count distinct devices used by each payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payer_device_id) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate total transaction amount for each payer IFSC",
+    "output": "SELECT payer_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Generate SQL to calculate total transaction amount for each payee IFSC",
+    "output": "SELECT payee_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Generate SQL to count transactions above 10000 rupees",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount>10000;"
+  },
+  {
+    "instruction": "Generate SQL to count micro transactions below 100 rupees",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount<100;"
+  },
+  {
+    "instruction": "Generate SQL to find payers having more than 100 transactions",
+    "output": "SELECT payer_account_number FROM transactions GROUP BY payer_account_number HAVING COUNT(*)>100;"
+  },
+  {
+    "instruction": "Generate SQL to find payees receiving more than one lakh rupees",
+    "output": "SELECT payee_account_number FROM transactions GROUP BY payee_account_number HAVING SUM(payer_requested_amount)>100000;"
+  },
+  {
+    "instruction": "Generate SQL to calculate hourly transaction count",
+    "output": "SELECT HOUR(trndate), COUNT(*) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Generate SQL to calculate hourly transaction amount",
+    "output": "SELECT HOUR(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Generate SQL to count transactions for each payer and payee pair",
+    "output": "SELECT payer_account_number, payee_account_number, COUNT(*) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to calculate total transaction amount for each payer and payee pair",
+    "output": "SELECT payer_account_number, payee_account_number, SUM(payer_requested_amount) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Generate SQL to find the payer with the highest total transaction amount",
+    "output": "SELECT payer_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payer_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Generate SQL to find the payee receiving the highest total amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Write a SQL query to count successful payer transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "How can I count successful payer transactions using SQL?",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Return the number of successful payer transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Find the total successful payer transactions in SQL",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Write a SQL query to count failed payer transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "How can I count failed payer transactions using SQL?",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Return the number of failed payer transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Find the total failed payer transactions in SQL",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Write SQL to calculate the total amount of successful transactions",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Find the total successful transaction amount",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Return the sum of successful transaction amounts",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Calculate the total value of successful transactions using SQL",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Write SQL to calculate the total amount of failed transactions",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Find the total failed transaction amount",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Return the sum of failed transaction amounts",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Calculate the total value of failed transactions using SQL",
+    "output": "SELECT SUM(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='FAILURE';"
+  },
+  {
+    "instruction": "Write SQL to count distinct payer accounts",
+    "output": "SELECT COUNT(DISTINCT payer_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "How many unique payer accounts exist?",
+    "output": "SELECT COUNT(DISTINCT payer_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Return the total number of distinct payer accounts",
+    "output": "SELECT COUNT(DISTINCT payer_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Find the count of unique payer accounts",
+    "output": "SELECT COUNT(DISTINCT payer_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to count distinct payee accounts",
+    "output": "SELECT COUNT(DISTINCT payee_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "How many unique payee accounts exist?",
+    "output": "SELECT COUNT(DISTINCT payee_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Return the total number of distinct payee accounts",
+    "output": "SELECT COUNT(DISTINCT payee_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Find the count of unique payee accounts",
+    "output": "SELECT COUNT(DISTINCT payee_account_number) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to count distinct payer IFSC codes",
+    "output": "SELECT COUNT(DISTINCT payer_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "How many unique payer IFSC codes are present?",
+    "output": "SELECT COUNT(DISTINCT payer_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Return the total number of distinct payer IFSC codes",
+    "output": "SELECT COUNT(DISTINCT payer_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Find the count of unique payer IFSC values",
+    "output": "SELECT COUNT(DISTINCT payer_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to count distinct payee IFSC codes",
+    "output": "SELECT COUNT(DISTINCT payee_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "How many unique payee IFSC codes are present?",
+    "output": "SELECT COUNT(DISTINCT payee_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Return the total number of distinct payee IFSC codes",
+    "output": "SELECT COUNT(DISTINCT payee_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Find the count of unique payee IFSC values",
+    "output": "SELECT COUNT(DISTINCT payee_ifsc) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to calculate the average transaction amount",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Find the average transaction amount",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Return the mean transaction amount",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Calculate the average value of all transactions",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to find the maximum transaction amount",
+    "output": "SELECT MAX(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Return the highest transaction amount",
+    "output": "SELECT MAX(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Find the largest transaction amount",
+    "output": "SELECT MAX(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Calculate the maximum transaction value",
+    "output": "SELECT MAX(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to find the minimum transaction amount",
+    "output": "SELECT MIN(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Return the lowest transaction amount",
+    "output": "SELECT MIN(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Find the smallest transaction amount",
+    "output": "SELECT MIN(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Calculate the minimum transaction value",
+    "output": "SELECT MIN(payer_requested_amount) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to calculate the median transaction amount",
+    "output": "SELECT APPROX_PERCENTILE(payer_requested_amount,0.5) FROM transactions;"
+  },
+  {
+    "instruction": "Find the median transaction amount",
+    "output": "SELECT APPROX_PERCENTILE(payer_requested_amount,0.5) FROM transactions;"
+  },
+  {
+    "instruction": "Return the 50th percentile transaction amount",
+    "output": "SELECT APPROX_PERCENTILE(payer_requested_amount,0.5) FROM transactions;"
+  },
+  {
+    "instruction": "Calculate the middle transaction amount",
+    "output": "SELECT APPROX_PERCENTILE(payer_requested_amount,0.5) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to count PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "How many PAY transactions are there?",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Return the number of PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Find the total PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Write SQL to count COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "How many COLLECT transactions are there?",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Return the number of COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Find the total COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Write SQL to calculate the average amount of successful transactions",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Find the average successful transaction amount",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Return the mean amount of successful transactions",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Calculate the average value of successful transactions",
+    "output": "SELECT AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS';"
+  },
+  {
+    "instruction": "Write SQL to count Android transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='android';"
+  },
+  {
+    "instruction": "How many transactions were performed using Android devices?",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='android';"
+  },
+  {
+    "instruction": "Return the total Android transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='android';"
+  },
+  {
+    "instruction": "Find the number of Android device transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='android';"
+  },
+  {
+    "instruction": "Write SQL to count iOS transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='ios';"
+  },
+  {
+    "instruction": "How many transactions were performed using iOS devices?",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='ios';"
+  },
+  {
+    "instruction": "Return the total iOS transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='ios';"
+  },
+  {
+    "instruction": "Find the number of iOS device transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE LOWER(payer_os_type)='ios';"
+  },
+  {
+    "instruction": "Write SQL to retrieve the top 10 payer accounts by transaction count",
+    "output": "SELECT payer_account_number, COUNT(*) txn_cnt FROM transactions GROUP BY payer_account_number ORDER BY txn_cnt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Find the ten payer accounts with the highest transaction count",
+    "output": "SELECT payer_account_number, COUNT(*) txn_cnt FROM transactions GROUP BY payer_account_number ORDER BY txn_cnt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Return the top 10 payers ranked by transaction count",
+    "output": "SELECT payer_account_number, COUNT(*) txn_cnt FROM transactions GROUP BY payer_account_number ORDER BY txn_cnt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Show the payer accounts having the highest number of transactions",
+    "output": "SELECT payer_account_number, COUNT(*) txn_cnt FROM transactions GROUP BY payer_account_number ORDER BY txn_cnt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Write SQL to retrieve the top 10 payees by transaction amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Find the top 10 payees receiving the highest transaction amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Return the top payees ranked by total transaction amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Show the top 10 payees by total amount received",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 10;"
+  },
+  {
+    "instruction": "Write SQL to count transactions grouped by operating system",
+    "output": "SELECT payer_os_type, COUNT(*) FROM transactions GROUP BY payer_os_type;"
+  },
+  {
+    "instruction": "Find the transaction count for each operating system",
+    "output": "SELECT payer_os_type, COUNT(*) FROM transactions GROUP BY payer_os_type;"
+  },
+  {
+    "instruction": "Return transaction counts for every operating system",
+    "output": "SELECT payer_os_type, COUNT(*) FROM transactions GROUP BY payer_os_type;"
+  },
+  {
+    "instruction": "Calculate the number of transactions by operating system",
+    "output": "SELECT payer_os_type, COUNT(*) FROM transactions GROUP BY payer_os_type;"
+  },
+  {
+    "instruction": "Write SQL to calculate transaction count for every transaction type",
+    "output": "SELECT txn_type, COUNT(*) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Find the number of transactions for each transaction type",
+    "output": "SELECT txn_type, COUNT(*) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Return transaction counts grouped by transaction type",
+    "output": "SELECT txn_type, COUNT(*) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Calculate transaction frequency by type",
+    "output": "SELECT txn_type, COUNT(*) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Write SQL to calculate total transaction amount for every transaction type",
+    "output": "SELECT txn_type, SUM(payer_requested_amount) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Find the total transaction amount for each transaction type",
+    "output": "SELECT txn_type, SUM(payer_requested_amount) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Return transaction amount grouped by transaction type",
+    "output": "SELECT txn_type, SUM(payer_requested_amount) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Calculate the total value of transactions for every transaction type",
+    "output": "SELECT txn_type, SUM(payer_requested_amount) FROM transactions GROUP BY txn_type;"
+  },
+  {
+    "instruction": "Write SQL to retrieve the latest transaction timestamp",
+    "output": "SELECT MAX(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Find the most recent transaction timestamp",
+    "output": "SELECT MAX(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Return the newest transaction timestamp",
+    "output": "SELECT MAX(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Get the maximum transaction timestamp",
+    "output": "SELECT MAX(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to retrieve the earliest transaction timestamp",
+    "output": "SELECT MIN(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Find the oldest transaction timestamp",
+    "output": "SELECT MIN(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Return the first transaction timestamp",
+    "output": "SELECT MIN(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Get the minimum transaction timestamp",
+    "output": "SELECT MIN(trndate) FROM transactions;"
+  },
+  {
+    "instruction": "Write SQL to calculate daily transaction count",
+    "output": "SELECT DATE(trndate), COUNT(*) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Find the number of transactions for each day",
+    "output": "SELECT DATE(trndate), COUNT(*) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Return transaction count grouped by date",
+    "output": "SELECT DATE(trndate), COUNT(*) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Calculate transaction frequency for every day",
+    "output": "SELECT DATE(trndate), COUNT(*) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Write SQL to calculate the total transaction amount for each day",
+    "output": "SELECT DATE(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Find the daily transaction amount",
+    "output": "SELECT DATE(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Return the total transaction value for every day",
+    "output": "SELECT DATE(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Calculate daily transaction volume in terms of amount",
+    "output": "SELECT DATE(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY DATE(trndate);"
+  },
+  {
+    "instruction": "Write SQL to calculate the average transaction amount for each payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find the average transaction amount for every payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return average transaction value grouped by payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate mean transaction amount for each payer account",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to count unique payees for every payer account",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payee_account_number) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find the number of distinct payees for each payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payee_account_number) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return unique payee count for every payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payee_account_number) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate distinct payees associated with each payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payee_account_number) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to count unique payers for every payee account",
+    "output": "SELECT payee_account_number, COUNT(DISTINCT payer_account_number) FROM transactions GROUP BY payee_account_number;"
+  },
+  {
+    "instruction": "Find the number of distinct payers for each payee",
+    "output": "SELECT payee_account_number, COUNT(DISTINCT payer_account_number) FROM transactions GROUP BY payee_account_number;"
+  },
+  {
+    "instruction": "Return unique payer count for every payee",
+    "output": "SELECT payee_account_number, COUNT(DISTINCT payer_account_number) FROM transactions GROUP BY payee_account_number;"
+  },
+  {
+    "instruction": "Calculate distinct payers associated with each payee",
+    "output": "SELECT payee_account_number, COUNT(DISTINCT payer_account_number) FROM transactions GROUP BY payee_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate successful transaction count for every payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find successful transaction count for each payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return the number of successful transactions for every payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate successful transaction frequency by payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate failed transaction count for every payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find failed transaction count for each payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return the number of failed transactions for every payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate failed transaction frequency by payer",
+    "output": "SELECT payer_account_number, COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate success ratio for each payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='SUCCESS' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS success_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find success ratio for every payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='SUCCESS' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS success_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return successful transaction ratio by payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='SUCCESS' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS success_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate the proportion of successful transactions for each payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='SUCCESS' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS success_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate failure ratio for each payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='FAILURE' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS failure_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find failure ratio for every payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='FAILURE' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS failure_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return failed transaction ratio by payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='FAILURE' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS failure_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate the proportion of failed transactions for each payer",
+    "output": "SELECT payer_account_number, SUM(CASE WHEN UPPER(txn_status)='FAILURE' THEN 1 ELSE 0 END)*1.0/COUNT(*) AS failure_ratio FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate average successful transaction amount for each payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find average successful transaction amount for every payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return mean successful transaction amount by payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate average successful payment value for each payer",
+    "output": "SELECT payer_account_number, AVG(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate maximum successful transaction amount for each payer",
+    "output": "SELECT payer_account_number, MAX(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find the highest successful transaction amount for every payer",
+    "output": "SELECT payer_account_number, MAX(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return maximum successful payment value grouped by payer",
+    "output": "SELECT payer_account_number, MAX(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate the largest successful transaction amount for each payer",
+    "output": "SELECT payer_account_number, MAX(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate the minimum successful transaction amount for each payer",
+    "output": "SELECT payer_account_number, MIN(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find the lowest successful transaction amount for every payer",
+    "output": "SELECT payer_account_number, MIN(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return the minimum successful payment amount grouped by payer",
+    "output": "SELECT payer_account_number, MIN(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate the smallest successful transaction value for each payer",
+    "output": "SELECT payer_account_number, MIN(payer_requested_amount) FROM transactions WHERE UPPER(txn_status)='SUCCESS' GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to count transactions for every payer device",
+    "output": "SELECT payer_device_id, COUNT(*) FROM transactions GROUP BY payer_device_id;"
+  },
+  {
+    "instruction": "Find the transaction count for each payer device",
+    "output": "SELECT payer_device_id, COUNT(*) FROM transactions GROUP BY payer_device_id;"
+  },
+  {
+    "instruction": "Return the number of transactions grouped by payer device",
+    "output": "SELECT payer_device_id, COUNT(*) FROM transactions GROUP BY payer_device_id;"
+  },
+  {
+    "instruction": "Calculate transaction frequency for every payer device",
+    "output": "SELECT payer_device_id, COUNT(*) FROM transactions GROUP BY payer_device_id;"
+  },
+  {
+    "instruction": "Write SQL to count distinct devices used by every payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payer_device_id) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Find the number of unique devices used by each payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payer_device_id) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Return distinct device count for every payer account",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payer_device_id) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Calculate unique devices associated with each payer",
+    "output": "SELECT payer_account_number, COUNT(DISTINCT payer_device_id) FROM transactions GROUP BY payer_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate total transaction amount for each payer IFSC",
+    "output": "SELECT payer_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Find the total transaction value for every payer IFSC",
+    "output": "SELECT payer_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Return total transaction amount grouped by payer IFSC",
+    "output": "SELECT payer_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Calculate transaction amount for each payer IFSC code",
+    "output": "SELECT payer_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Write SQL to calculate total transaction amount for each payee IFSC",
+    "output": "SELECT payee_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Find the total transaction value for every payee IFSC",
+    "output": "SELECT payee_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Return total transaction amount grouped by payee IFSC",
+    "output": "SELECT payee_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Calculate transaction amount for each payee IFSC code",
+    "output": "SELECT payee_ifsc, SUM(payer_requested_amount) FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Write SQL to count transactions greater than 10000 rupees",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount>10000;"
+  },
+  {
+    "instruction": "Find the number of transactions above ₹10000",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount>10000;"
+  },
+  {
+    "instruction": "Return transaction count where amount exceeds 10000",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount>10000;"
+  },
+  {
+    "instruction": "Calculate how many transactions are above 10000 rupees",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount>10000;"
+  },
+  {
+    "instruction": "Write SQL to count transactions below 100 rupees",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount<100;"
+  },
+  {
+    "instruction": "Find the number of micro transactions below ₹100",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount<100;"
+  },
+  {
+    "instruction": "Return the count of transactions less than 100 rupees",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount<100;"
+  },
+  {
+    "instruction": "Calculate how many transactions have amount below ₹100",
+    "output": "SELECT COUNT(*) FROM transactions WHERE payer_requested_amount<100;"
+  },
+  {
+    "instruction": "Write SQL to find payer accounts having more than 100 transactions",
+    "output": "SELECT payer_account_number FROM transactions GROUP BY payer_account_number HAVING COUNT(*)>100;"
+  },
+  {
+    "instruction": "Find all payers with transaction count greater than 100",
+    "output": "SELECT payer_account_number FROM transactions GROUP BY payer_account_number HAVING COUNT(*)>100;"
+  },
+  {
+    "instruction": "Return payer accounts that have performed over 100 transactions",
+    "output": "SELECT payer_account_number FROM transactions GROUP BY payer_account_number HAVING COUNT(*)>100;"
+  },
+  {
+    "instruction": "Retrieve payers whose transaction count exceeds 100",
+    "output": "SELECT payer_account_number FROM transactions GROUP BY payer_account_number HAVING COUNT(*)>100;"
+  },
+  {
+    "instruction": "Write SQL to find payees receiving more than one lakh rupees",
+    "output": "SELECT payee_account_number FROM transactions GROUP BY payee_account_number HAVING SUM(payer_requested_amount)>100000;"
+  },
+  {
+    "instruction": "Find payees whose total received amount exceeds ₹100000",
+    "output": "SELECT payee_account_number FROM transactions GROUP BY payee_account_number HAVING SUM(payer_requested_amount)>100000;"
+  },
+  {
+    "instruction": "Return payee accounts receiving more than one lakh in total",
+    "output": "SELECT payee_account_number FROM transactions GROUP BY payee_account_number HAVING SUM(payer_requested_amount)>100000;"
+  },
+  {
+    "instruction": "Retrieve payees with cumulative transaction amount above ₹100000",
+    "output": "SELECT payee_account_number FROM transactions GROUP BY payee_account_number HAVING SUM(payer_requested_amount)>100000;"
+  },
+  {
+    "instruction": "Write SQL to calculate transaction count for every hour",
+    "output": "SELECT HOUR(trndate), COUNT(*) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Find hourly transaction count",
+    "output": "SELECT HOUR(trndate), COUNT(*) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Return the number of transactions grouped by hour",
+    "output": "SELECT HOUR(trndate), COUNT(*) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Calculate transaction frequency for each hour of the day",
+    "output": "SELECT HOUR(trndate), COUNT(*) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Write SQL to calculate transaction amount for every hour",
+    "output": "SELECT HOUR(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Find the total transaction amount for each hour",
+    "output": "SELECT HOUR(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Return hourly transaction amount",
+    "output": "SELECT HOUR(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Calculate total transaction value grouped by hour",
+    "output": "SELECT HOUR(trndate), SUM(payer_requested_amount) FROM transactions GROUP BY HOUR(trndate);"
+  },
+  {
+    "instruction": "Write SQL to count transactions for every payer and payee pair",
+    "output": "SELECT payer_account_number, payee_account_number, COUNT(*) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Find transaction count for each payer-payee combination",
+    "output": "SELECT payer_account_number, payee_account_number, COUNT(*) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Return the number of transactions between every payer and payee",
+    "output": "SELECT payer_account_number, payee_account_number, COUNT(*) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Calculate transaction frequency for every payer-payee pair",
+    "output": "SELECT payer_account_number, payee_account_number, COUNT(*) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Write SQL to calculate total transaction amount for every payer and payee pair",
+    "output": "SELECT payer_account_number, payee_account_number, SUM(payer_requested_amount) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Find total transaction amount for each payer-payee combination",
+    "output": "SELECT payer_account_number, payee_account_number, SUM(payer_requested_amount) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Return total transaction value between every payer and payee",
+    "output": "SELECT payer_account_number, payee_account_number, SUM(payer_requested_amount) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Calculate cumulative transaction amount for every payer-payee pair",
+    "output": "SELECT payer_account_number, payee_account_number, SUM(payer_requested_amount) FROM transactions GROUP BY payer_account_number, payee_account_number;"
+  },
+  {
+    "instruction": "Write SQL to find the payer with the highest transaction amount",
+    "output": "SELECT payer_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payer_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Find the payer having the maximum total transaction amount",
+    "output": "SELECT payer_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payer_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Return the top payer based on total transaction amount",
+    "output": "SELECT payer_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payer_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Retrieve the payer with the largest cumulative transaction value",
+    "output": "SELECT payer_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payer_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Write SQL to find the payee receiving the highest transaction amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Find the payee with the maximum total received amount",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Return the top payee based on total amount received",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Retrieve the payee receiving the largest cumulative transaction value",
+    "output": "SELECT payee_account_number, SUM(payer_requested_amount) total_amt FROM transactions GROUP BY payee_account_number ORDER BY total_amt DESC LIMIT 1;"
+  },
+  {
+    "instruction": "Write SQL to count transactions for every payer IFSC",
+    "output": "SELECT payer_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Find transaction count for each payer IFSC",
+    "output": "SELECT payer_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Return the number of transactions grouped by payer IFSC",
+    "output": "SELECT payer_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Calculate transaction frequency for every payer IFSC",
+    "output": "SELECT payer_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Write SQL to count transactions for every payee IFSC",
+    "output": "SELECT payee_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Find transaction count for each payee IFSC",
+    "output": "SELECT payee_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Return the number of transactions grouped by payee IFSC",
+    "output": "SELECT payee_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Calculate transaction frequency for every payee IFSC",
+    "output": "SELECT payee_ifsc, COUNT(*) AS txn_count FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Write SQL to calculate average transaction amount for each payer IFSC",
+    "output": "SELECT payer_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Find average transaction amount for every payer IFSC",
+    "output": "SELECT payer_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Return average transaction value grouped by payer IFSC",
+    "output": "SELECT payer_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Calculate mean transaction amount for each payer IFSC",
+    "output": "SELECT payer_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payer_ifsc;"
+  },
+  {
+    "instruction": "Write SQL to calculate average transaction amount for each payee IFSC",
+    "output": "SELECT payee_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Find average transaction amount for every payee IFSC",
+    "output": "SELECT payee_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Return average transaction value grouped by payee IFSC",
+    "output": "SELECT payee_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Calculate mean transaction amount for each payee IFSC",
+    "output": "SELECT payee_ifsc, AVG(payer_requested_amount) AS avg_amount FROM transactions GROUP BY payee_ifsc;"
+  },
+  {
+    "instruction": "Write SQL to count successful PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Find the number of successful PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Return successful PAY transaction count",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Calculate successful PAY transaction frequency",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Write SQL to count successful COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Find the number of successful COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Return successful COLLECT transaction count",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Calculate successful COLLECT transaction frequency",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='SUCCESS' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Write SQL to count failed PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Find the number of failed PAY transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Return failed PAY transaction count",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Calculate failed PAY transaction frequency",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='PAY';"
+  },
+  {
+    "instruction": "Write SQL to count failed COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Find the number of failed COLLECT transactions",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Return failed COLLECT transaction count",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Calculate failed COLLECT transaction frequency",
+    "output": "SELECT COUNT(*) FROM transactions WHERE UPPER(txn_status)='FAILURE' AND UPPER(txn_type)='COLLECT';"
+  },
+  {
+    "instruction": "Write SQL to find transactions greater than 50000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount>50000;"
+  },
+  {
+    "instruction": "Find all transactions above ₹50000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount>50000;"
+  },
+  {
+    "instruction": "Return transactions whose amount exceeds 50000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount>50000;"
+  },
+  {
+    "instruction": "Retrieve all high-value transactions above ₹50000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount>50000;"
+  },
+  {
+    "instruction": "Write SQL to find transactions between 1000 and 5000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount BETWEEN 1000 AND 5000;"
+  },
+  {
+    "instruction": "Find all transactions having amount between ₹1000 and ₹5000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount BETWEEN 1000 AND 5000;"
+  },
+  {
+    "instruction": "Return transactions within the range of 1000 to 5000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount BETWEEN 1000 AND 5000;"
+  },
+  {
+    "instruction": "Retrieve all transactions where amount lies between ₹1000 and ₹5000",
+    "output": "SELECT * FROM transactions WHERE payer_requested_amount BETWEEN 1000 AND 5000;"
+  }
+]
